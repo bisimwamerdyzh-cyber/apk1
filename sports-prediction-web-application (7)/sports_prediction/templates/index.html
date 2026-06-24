@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 Sports Predictor - Prédictions IA Gratuites</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🏆</span>
+                <h1>Sports Predictor</h1>
+            </div>
+            <p class="tagline">Prédictions sportives avec Random Forest - 100% Gratuit</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Controls Section -->
+        <section class="controls">
+            <div class="control-group">
+                <label for="sport-select">📊 Choisir un sport</label>
+                <select id="sport-select">
+                    <option value="football">⚽ Football</option>
+                    <option value="basketball">🏀 Basketball</option>
+                    <option value="tennis">🎾 Tennis</option>
+                    <option value="handball">🤾 Handball</option>
+                </select>
+            </div>
+
+            <div class="buttons">
+                <button id="predict-btn" class="btn btn-primary">
+                    <span class="btn-icon">🔮</span>
+                    Prédire les matchs
+                </button>
+                <button id="retrain-btn" class="btn btn-secondary">
+                    <span class="btn-icon">🔄</span>
+                    Ré-entraîner le modèle
+                </button>
+                <button id="refresh-btn" class="btn btn-outline">
+                    <span class="btn-icon">📥</span>
+                    Actualiser les données
+                </button>
+            </div>
+        </section>
+
+        <!-- Progress Bar -->
+        <div id="progress-container" class="progress-container" style="display: none;">
+            <div class="progress-header">
+                <span id="progress-status">En cours...</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <section id="stats-section" class="stats-section" style="display: none;">
+            <h3>📈 Statistiques du sport</h3>
+            <div class="stats-grid" id="stats-grid">
+                <!-- Stats will be populated by JS -->
+            </div>
+        </section>
+
+        <!-- Predictions Section -->
+        <section id="predictions-section" class="predictions-section">
+            <div class="section-header">
+                <h2>🔮 Prédictions</h2>
+                <span id="predictions-count" class="count-badge">0 matchs</span>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading-state" class="loading-state" style="display: none;">
+                <div class="spinner"></div>
+                <p>Calcul des prédictions...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">📭</div>
+                <h3>Aucune prédiction disponible</h3>
+                <p>Cliquez sur "Prédire les matchs" pour obtenir des prédictions.</p>
+            </div>
+
+            <!-- Predictions Grid -->
+            <div id="predictions-grid" class="predictions-grid">
+                <!-- Prediction cards will be inserted here -->
+            </div>
+        </section>
+
+        <!-- Model Info Section -->
+        <section id="model-info-section" class="model-info-section">
+            <h3>🤖 Information du modèle</h3>
+            <div id="model-info" class="model-info">
+                <p>Chargez des prédictions pour voir les détails du modèle.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="disclaimer">
+                <p>⚠️ <strong>Avertissement important :</strong> Les paris sportifs comportent des risques financiers importants. Ce modèle prédictif n'offre aucune garantie de succès. Utilisez-le uniquement à titre informatif. Les performances passées ne préjugent pas des résultats futurs.</p>
+            </div>
+            <div class="footer-info">
+                <p>🔧 Modèle: Random Forest | 📊 Données: OpenLigaDB, TheSportsDB | 💯 100% Gratuit - Aucune clé API requise</p>
+                <p class="version">Version 1.0.0</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- JavaScript -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
